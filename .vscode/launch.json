@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug AdventOfCode 2026",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build AdventOfCode 2026",
+            "program": "${workspaceFolder}/src/AdventOfCode.2026/bin/Debug/net10.0/AdventOfCode.2026.dll",
+            "args": ["01"],
+            "cwd": "${workspaceFolder}/src/AdventOfCode.2026",
+            "console": "integratedTerminal",
+            "stopAtEntry": false
+        }
+    ]
+}
