@@ -9,21 +9,9 @@ public class Day01(string day) : Day
 
     public override string SolvePart1()
     {
-        var input = ReadInput(_day, FileType.Input);
+        var numTimesAppearedById = GetNumTimesAppearedById();
 
-        var numTimesAppearedById = new Dictionary<string, int>();
-        foreach (var id in input)
-        {
-            if (numTimesAppearedById.ContainsKey(id))
-            {
-                numTimesAppearedById[id]++;
-                continue;
-            }
-
-            numTimesAppearedById[id] = 1;
-        }
-
-        var topThreeIds = new Dictionary<string, int>(numTimesAppearedById.OrderBy(entry => entry.Value))
+        var topThreeIds = new OrderedDictionary<string, int>(numTimesAppearedById.OrderBy(entry => entry.Value))
             .TakeLast(3)
             .Select(entry => int.Parse(entry.Key))
             .ToList();
@@ -35,6 +23,34 @@ public class Day01(string day) : Day
 
     public override string SolvePart2()
     {
-        return "";
+        var numTimesAppearedById = GetNumTimesAppearedById();
+
+        var bottomThreeIds = new OrderedDictionary<string, int>(numTimesAppearedById.OrderByDescending(entry => entry.Value))
+            .TakeLast(3)
+            .Select(entry => int.Parse(entry.Key))
+            .ToList();
+
+
+
+        return (bottomThreeIds[0] * bottomThreeIds[1] * bottomThreeIds[2]).ToString();
+    }
+
+    private OrderedDictionary<string, int> GetNumTimesAppearedById()
+    {
+        var input = ReadInput(_day, FileType.Input);
+
+        var numTimesAppearedById = new OrderedDictionary<string, int>();
+        foreach (var id in input)
+        {
+            if (numTimesAppearedById.ContainsKey(id))
+            {
+                numTimesAppearedById[id]++;
+                continue;
+            }
+
+            numTimesAppearedById[id] = 1;
+        }
+
+        return numTimesAppearedById;
     }
 }
