@@ -8,9 +8,10 @@ public class Program
     {
         var dayNumber = int.Parse(args[0]);
 
-        var dayClass = dayNumber switch
+        dynamic dayClass = dayNumber switch
         {
             1 => new Day01("01"),
+            2 => new Day02("02"),
             _ => throw new ArgumentException($"Day {dayNumber} is not implemented")
         };
 
