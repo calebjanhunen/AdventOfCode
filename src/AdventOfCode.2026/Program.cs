@@ -12,6 +12,7 @@ public class Program
         {
             1 => new Day01("01"),
             2 => new Day02("02"),
+            3 => new Day03("03"),
             _ => throw new ArgumentException($"Day {dayNumber} is not implemented")
         };
 
